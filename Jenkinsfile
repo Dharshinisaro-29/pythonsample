@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('build') {
             steps {
                 echo "build start"
@@ -10,36 +11,15 @@ pipeline {
 
         stage('test') {
             steps {
-                sh "python3 --version"
+                sh 'python3 --version'
             }
         }
 
         stage('deploy') {
             steps {
-                sh "python3 app.py"
-            }
-        }
-    }
-}pipeline {
-    agent any
-
-    stages {
-        stage('build') {
-            steps {
-                echo "build start"
+                sh 'python3 app.py'
             }
         }
 
-        stage('test') {
-            steps {
-                sh "python3 --version"
-            }
-        }
-
-        stage('deploy') {
-            steps {
-                sh "python3 app.py"
-            }
-        }
     }
 }
